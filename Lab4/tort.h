@@ -25,6 +25,20 @@ public:
     Tort& operator-(const Tort&);
     Tort& operator*(const Tort&);
     Tort& operator/(const Tort&);
+    bool operator<(const Tort&);
+    bool operator>(const Tort&);
+    bool operator<=(const Tort&);
+    bool operator>=(const Tort&);
+    bool operator==(const Tort&);
+    bool operator!=(const Tort&);
+    Tort& operator+=(const Tort&);
+    Tort& operator-=(const Tort&);
+    Tort& operator*=(const Tort&);
+    Tort& operator/=(const Tort&);
+    Tort& operator=(const Tort&);
+    Tort& operator++();
+    Tort& operator--();
+
     friend std::ostream& operator<<(std::ostream& os, const Tort& quotient);
 
 };

@@ -113,3 +113,56 @@ std::ostream& operator<<(std::ostream& os, const Tort& quotient)
     os << quotient.numerator << "/" << quotient.denominator;
     return os;
 }
+
+bool Tort::operator<(const Tort&)
+{
+
+}
+bool Tort::operator>(const Tort&)
+{
+
+}
+bool Tort::operator<=(const Tort&)
+{
+
+}
+bool Tort::operator>=(const Tort&)
+{
+
+}
+bool Tort::operator==(const Tort&)
+{
+
+}
+bool Tort::operator!=(const Tort&)
+{
+
+}
+Tort& Tort::operator+=(const Tort&)
+{
+
+}
+Tort& Tort::operator-=(const Tort&)
+{
+
+}
+Tort& Tort::operator*=(const Tort&)
+{
+
+}
+Tort& Tort::operator/=(const Tort&)
+{
+
+}
+Tort& Tort::operator=(const Tort&)
+{
+
+}
+Tort& Tort::operator++()
+{
+
+}
+Tort& Tort::operator--()
+{
+
+}
