@@ -113,6 +113,11 @@ std::ostream& operator<<(std::ostream& os, const Tort& quotient)
     os << quotient.numerator << "/" << quotient.denominator;
     return os;
 }
+std::ostream& Tort::operator<<(std::ostream& os)
+{
+    os << this->numerator << "/" << this->denominator;
+    return os;
+}
 
 std::istream& operator>>(std::istream& in, const Tort& quotient)
 {
@@ -226,3 +231,31 @@ Tort& Tort::operator--(int)
     this->egyszerusites();
     return *this;
 }
+
+Tort operator+(Tort,const Tort&)
+{
+
+}
+Tort operator-(Tort,const Tort&)
+{
+
+}
+Tort operator*(Tort,const Tort&)
+{
+
+}
+Tort operator/(Tort,const Tort&);
+Tort& operator+=(Tort&,const Tort&);
+Tort& operator-=(Tort&,const Tort&);
+Tort& operator*=(Tort&,const Tort&);
+Tort& operator/=(Tort&,const Tort&);
+bool operator<(const Tort&, const Tort&);
+bool operator>(const Tort&, const Tort&);
+bool operator<=(const Tort&, const Tort&);
+bool operator>=(const Tort&, const Tort&);
+bool operator==(const Tort&, const Tort&);
+bool operator!=(const Tort&, const Tort&);
+Tort& operator++(Tort&);
+Tort& operator--(Tort&);
+Tort& operator++(Tort&, int);
+Tort& operator--(Tort&, int);
