@@ -17,6 +17,7 @@ public:
     int lkkt(int lhs, int rhs);
 
     Tort& egyszerusites();
+    void toCommonDenominator(Tort&);
     Tort& forditott();
     bool Tortegyenlo(const Tort&);
     void print();
@@ -38,6 +39,8 @@ public:
     Tort& operator=(const Tort&);
     Tort& operator++();
     Tort& operator--();
+    Tort& operator++(int);
+    Tort& operator--(int);
 
     friend std::ostream& operator<<(std::ostream& os, const Tort& quotient);
 
