@@ -66,6 +66,10 @@ public:
     friend Tort& operator--(Tort&);
     friend Tort& operator++(Tort&, int);
     friend Tort& operator--(Tort&, int);
+
+    operator double() const {
+        return static_cast<double>(numerator) / denominator;
+    }
 };
 
 #endif // TORT_H

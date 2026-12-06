@@ -225,6 +225,7 @@ Tort& Tort::operator++(int)
     this->egyszerusites();
     return *this;
 }
+
 Tort& Tort::operator--(int)
 {
     this->numerator -= this->denominator;
@@ -232,30 +233,120 @@ Tort& Tort::operator--(int)
     return *this;
 }
 
-Tort operator+(Tort,const Tort&)
+Tort operator+(Tort lhs,const Tort& rhs)
 {
-
+    Tort a(rhs);
+    lhs.toCommonDenominator(a);
+    lhs.numerator += a.numerator;
+    return lhs;
 }
-Tort operator-(Tort,const Tort&)
+
+Tort operator-(Tort lhs,const Tort& rhs)
 {
-
+    Tort a(rhs);
+    lhs.toCommonDenominator(a);
+    lhs.numerator -= a.numerator;
+    return lhs;
 }
-Tort operator*(Tort,const Tort&)
+
+Tort operator*(Tort lhs,const Tort& rhs)
 {
-
+    lhs.numerator *= rhs.numerator;
+    lhs.denominator *= rhs.denominator;
+    return lhs;
 }
-Tort operator/(Tort,const Tort&);
-Tort& operator+=(Tort&,const Tort&);
-Tort& operator-=(Tort&,const Tort&);
-Tort& operator*=(Tort&,const Tort&);
-Tort& operator/=(Tort&,const Tort&);
-bool operator<(const Tort&, const Tort&);
-bool operator>(const Tort&, const Tort&);
-bool operator<=(const Tort&, const Tort&);
-bool operator>=(const Tort&, const Tort&);
-bool operator==(const Tort&, const Tort&);
-bool operator!=(const Tort&, const Tort&);
-Tort& operator++(Tort&);
-Tort& operator--(Tort&);
-Tort& operator++(Tort&, int);
-Tort& operator--(Tort&, int);
+
+Tort operator/(Tort lhs,const Tort& rhs)
+{
+    lhs.denominator *= rhs.numerator;
+    lhs.numerator *= rhs.denominator;
+    return lhs;
+}
+
+Tort& operator+=(Tort& lhs,const Tort& rhs)
+{
+    lhs.numerator *= rhs.denominator;
+    lhs.numerator += (rhs.numerator*lhs.denominator);
+    lhs.denominator *= rhs.denominator;
+    lhs.egyszerusites();
+    return lhs;
+}
+
+Tort& operator-=(Tort& lhs,const Tort& rhs)
+{
+    lhs.numerator *= rhs.denominator;
+    lhs.numerator -= (rhs.numerator*lhs.denominator);
+    lhs.denominator *= rhs.denominator;
+    lhs.egyszerusites();
+    return lhs;
+}
+
+Tort& operator*=(Tort& lhs, const Tort& rhs)
+{
+    lhs.numerator *= rhs.numerator;
+    lhs.denominator *= rhs.denominator;
+    lhs.egyszerusites();
+    return lhs;
+}
+
+Tort& operator/=(Tort& lhs, const Tort& rhs)
+{
+    lhs.numerator *= rhs.denominator;
+    lhs.denominator *= rhs.numerator;
+    lhs.egyszerusites();
+    return lhs;
+}
+
+bool operator<(const Tort& lhs, const Tort& rhs)
+{
+    return (lhs.numerator*rhs.denominator) < (rhs.numerator*lhs.denominator);
+}
+
+bool operator>(const Tort& lhs, const Tort& rhs)
+{
+    return (lhs.numerator*rhs.denominator) > (rhs.numerator*lhs.denominator);
+}
+
+bool operator<=(const Tort& lhs, const Tort& rhs)
+{
+    return (lhs.numerator*rhs.denominator) <= (rhs.numerator*lhs.denominator);
+}
+
+bool operator>=(const Tort& lhs, const Tort& rhs)
+{
+    return (lhs.numerator*rhs.denominator) >= (rhs.numerator*lhs.denominator);
+}
+
+bool operator==(const Tort& lhs, const Tort& rhs)
+{
+    return (lhs.numerator*rhs.denominator) == (rhs.numerator*lhs.denominator);
+}
+
+bool operator!=(const Tort& lhs, const Tort& rhs)
+{
+    return (lhs.numerator*rhs.denominator) != (rhs.numerator*lhs.denominator);
+}
+
+Tort& operator++(Tort& other)
+{
+    other.numerator += other.denominator;
+    return other;
+}
+
+Tort& operator--(Tort& other)
+{
+    other.numerator -= other.denominator;
+    return other;
+}
+
+Tort& operator++(Tort& other, int)
+{
+    other.numerator += other.denominator;
+    return other;
+}
+
+Tort& operator--(Tort& other, int)
+{
+    other.numerator += other.denominator;
+    return other;
+}
