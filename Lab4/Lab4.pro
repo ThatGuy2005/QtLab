@@ -4,4 +4,10 @@ CONFIG -= app_bundle
 CONFIG -= qt
 
 SOURCES += \
-        main.cpp
+        integerfunctions.cpp \
+        main.cpp \
+        tort.cpp
+
+HEADERS += \
+    integerfunctions.h \
+    tort.h
