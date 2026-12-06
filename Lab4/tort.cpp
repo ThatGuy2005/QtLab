@@ -114,6 +114,12 @@ std::ostream& operator<<(std::ostream& os, const Tort& quotient)
     return os;
 }
 
+std::istream& operator>>(std::istream& in, const Tort& quotient)
+{
+    in >> quotient.numerator >> quotient.denominator;
+    return in;
+}
+
 void Tort::toCommonDenominator(Tort& rhs)
 {
     if(rhs.denominator == this->denominator)

@@ -43,7 +43,10 @@ public:
     Tort& operator--(int);
 
     friend std::ostream& operator<<(std::ostream& os, const Tort& quotient);
+    friend std::istream& operator>>(std::istream& in, const Tort& quotient);
 
+
+    friend Tort operator+(Tort,const Tort&);
 };
 
 #endif // TORT_H
