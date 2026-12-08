@@ -16,7 +16,7 @@ Tort::Tort(int _numerator, int _denominator)
 
 Tort::Tort(const Tort& other) : Tort(other.numerator, other.denominator) {}
 
-Tort& Tort::operator+(const Tort& rhs)
+Tort Tort::operator+(const Tort& rhs)
 {
     if(rhs.denominator == this->denominator)
     {
@@ -35,7 +35,7 @@ Tort& Tort::operator+(const Tort& rhs)
     return *this;
 }
 
-Tort& Tort::operator-(const Tort& rhs)
+Tort Tort::operator-(const Tort& rhs)
 {
     if(rhs.denominator == this->denominator)
     {
@@ -54,7 +54,7 @@ Tort& Tort::operator-(const Tort& rhs)
     return *this;
 }
 
-Tort& Tort::operator*(const Tort& rhs)
+Tort Tort::operator*(const Tort& rhs)
 {
     this->denominator *= rhs.denominator;
     this->numerator *= rhs.numerator;
@@ -62,7 +62,7 @@ Tort& Tort::operator*(const Tort& rhs)
     return *this;
 }
 
-Tort& Tort::operator/(const Tort& rhs)
+Tort Tort::operator/(const Tort& rhs)
 {
     this->denominator /= rhs.denominator;
     this->numerator /= rhs.numerator;
@@ -219,18 +219,20 @@ Tort& Tort::operator--()
     return *this;
 }
 
-Tort& Tort::operator++(int)
+Tort Tort::operator++(int inc)
 {
-    this->numerator += this->denominator;
+    Tort temp = *this;
+    this->numerator += (this->denominator*inc);
     this->egyszerusites();
-    return *this;
+    return temp;
 }
 
-Tort& Tort::operator--(int)
+Tort Tort::operator--(int inc)
 {
-    this->numerator -= this->denominator;
+    Tort temp = *this;
+    this->numerator -= (this->denominator*inc);
     this->egyszerusites();
-    return *this;
+    return temp;
 }
 
 Tort operator+(Tort lhs,const Tort& rhs)
@@ -339,14 +341,16 @@ Tort& operator--(Tort& other)
     return other;
 }
 
-Tort& operator++(Tort& other, int)
+Tort operator++(Tort& other, int inc)
 {
-    other.numerator += other.denominator;
-    return other;
+    Tort temp = other;
+    other.numerator += (other.denominator*inc);
+    return temp;
 }
 
-Tort& operator--(Tort& other, int)
+Tort operator--(Tort& other, int inc)
 {
-    other.numerator += other.denominator;
-    return other;
+    Tort temp = other;
+    other.numerator -= (other.denominator*inc);
+    return temp;
 }

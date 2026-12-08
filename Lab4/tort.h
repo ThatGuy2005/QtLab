@@ -22,10 +22,10 @@ public:
     bool Tortegyenlo(const Tort&);
     void print();
 
-    Tort& operator+(const Tort&);
-    Tort& operator-(const Tort&);
-    Tort& operator*(const Tort&);
-    Tort& operator/(const Tort&);
+    Tort operator+(const Tort&);
+    Tort operator-(const Tort&);
+    Tort operator*(const Tort&);
+    Tort operator/(const Tort&);
     bool operator<(const Tort&);
     bool operator>(const Tort&);
     bool operator<=(const Tort&);
@@ -39,8 +39,8 @@ public:
     Tort& operator=(const Tort&);
     Tort& operator++();
     Tort& operator--();
-    Tort& operator++(int);
-    Tort& operator--(int);
+    Tort operator++(int);
+    Tort operator--(int);
 
     std::ostream& operator<<(std::ostream& os);
 
@@ -64,8 +64,8 @@ public:
     friend bool operator!=(const Tort&, const Tort&);
     friend Tort& operator++(Tort&);
     friend Tort& operator--(Tort&);
-    friend Tort& operator++(Tort&, int);
-    friend Tort& operator--(Tort&, int);
+    friend Tort operator++(Tort&, int);
+    friend Tort operator--(Tort&, int);
 
     operator double() const {
         return static_cast<double>(numerator) / denominator;
