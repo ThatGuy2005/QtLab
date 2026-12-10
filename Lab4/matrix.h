@@ -34,6 +34,28 @@ public:
 
     Matrix& operator--();
     Matrix operator--(int);
+
+    template <typename U>
+    friend Matrix<U> operator+(const Matrix<U>& lhs, const Matrix<U>& rhs);
+    template <typename U>
+    friend Matrix<U> operator-(const Matrix<U>& lhs, const Matrix<U>& rhs);
+    template <typename U>
+    friend Matrix<U> operator*(const Matrix<U>& lhs, const Matrix<U>& rhs);
+    template <typename U>
+    friend Matrix<U> operator/(const Matrix<U>& lhs, const Matrix<U>& rhs);
+
+    template <typename U>
+    friend bool operator<(const Matrix<U>& lhs, const Matrix<U>& rhs);
+    template <typename U>
+    friend bool operator>(const Matrix<U>& lhs, const Matrix<U>& rhs);
+    template <typename U>
+    friend bool operator<=(const Matrix<U>& lhs, const Matrix<U>& rhs);
+    template <typename U>
+    friend bool operator>=(const Matrix<U>& lhs, const Matrix<U>& rhs);
+    template <typename U>
+    friend bool operator==(const Matrix<U>& lhs, const Matrix<U>& rhs);
+    template <typename U>
+    friend bool operator!=(const Matrix<U>& lhs, const Matrix<U>& rhs);
 };
 
 #endif // MATRIX_H

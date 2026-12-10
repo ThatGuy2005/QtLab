@@ -194,3 +194,94 @@ Matrix<T> Matrix<T>::operator--(int)
     --(*this);
     return regi;
 }
+
+template <typename T>
+Matrix<T> operator+(const Matrix<T>& lhs, const Matrix<T>& rhs)
+{
+    Matrix<T> eredmeny(lhs);
+    eredmeny += rhs;
+    return eredmeny;
+}
+
+template <typename T>
+Matrix<T> operator-(const Matrix<T>& lhs, const Matrix<T>& rhs)
+{
+    Matrix<T> eredmeny(lhs);
+    eredmeny -= rhs;
+    return eredmeny;
+}
+
+template <typename T>
+Matrix<T> operator*(const Matrix<T>& lhs, const Matrix<T>& rhs)
+{
+    Matrix<T> eredmeny(lhs);
+    eredmeny *= rhs;
+    return eredmeny;
+}
+
+template <typename T>
+Matrix<T> operator/(const Matrix<T>& lhs, const Matrix<T>& rhs)
+{
+    Matrix<T> eredmeny(lhs);
+    eredmeny /= rhs;
+    return eredmeny;
+}
+
+template <typename T>
+bool operator==(const Matrix<T>& lhs, const Matrix<T>& rhs)
+{
+    if (lhs.sorokszama != rhs.sorokszama || lhs.oszlopokszama != rhs.oszlopokszama) {
+        return false;
+    }
+    for (std::size_t i = 0; i < lhs.sorokszama; ++i) {
+        for (std::size_t j = 0; j < lhs.oszlopokszama; ++j) {
+            if (lhs.elemek[i][j] != rhs.elemek[i][j]) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+template <typename T>
+bool operator!=(const Matrix<T>& lhs, const Matrix<T>& rhs)
+{
+    return !(lhs == rhs);
+}
+
+template <typename T>
+bool operator<(const Matrix<T>& lhs, const Matrix<T>& rhs)
+{
+    if (lhs.sorokszama != rhs.sorokszama) {
+        return lhs.sorokszama < rhs.sorokszama;
+    }
+    if (lhs.oszlopokszama != rhs.oszlopokszama) {
+        return lhs.oszlopokszama < rhs.oszlopokszama;
+    }
+    for (std::size_t i = 0; i < lhs.sorokszama; ++i) {
+        for (std::size_t j = 0; j < lhs.oszlopokszama; ++j) {
+            if (lhs.elemek[i][j] != rhs.elemek[i][j]) {
+                return lhs.elemek[i][j] < rhs.elemek[i][j];
+            }
+        }
+    }
+    return false;
+}
+
+template <typename T>
+bool operator>(const Matrix<T>& lhs, const Matrix<T>& rhs)
+{
+    return rhs < lhs;
+}
+
+template <typename T>
+bool operator<=(const Matrix<T>& lhs, const Matrix<T>& rhs)
+{
+    return !(rhs < lhs);
+}
+
+template <typename T>
+bool operator>=(const Matrix<T>& lhs, const Matrix<T>& rhs)
+{
+    return !(lhs < rhs);
+}
