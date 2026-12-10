@@ -24,64 +24,34 @@ Tort::Tort(const Tort& other) : Tort(other.numerator, other.denominator) {}
 
 //----------------------------------------------------------------------
 
-Tort Tort::operator+(const Tort& rhs)
+Tort Tort::operator+(const Tort& rhs) const
 {
-    if(rhs.denominator == this->denominator)
-    {
-        this->numerator += rhs.numerator;
-        return *this;
-    }
-
-    int tempDenominatorLHS = this->denominator;
-    int tempNumeratorRHS = rhs.numerator;
-    this->denominator *= rhs.denominator;
-    this->numerator *= rhs.denominator;
-
-    this->numerator += (tempDenominatorLHS*tempNumeratorRHS);
-    this->egyszerusites();
-
-    return *this;
+    return Tort(this->numerator*rhs.denominator+rhs.numerator*this->denominator,
+                this->denominator*rhs.denominator);
 }
 
 //----------------------------------------------------------------------
 
-Tort Tort::operator-(const Tort& rhs)
+Tort Tort::operator-(const Tort& rhs) const
 {
-    if(rhs.denominator == this->denominator)
-    {
-        this->numerator -= rhs.numerator;
-        return *this;
-    }
-
-    int tempDenominatorLHS = this->denominator;
-    int tempNumeratorRHS = rhs.numerator;
-    this->denominator *= rhs.denominator;
-    this->numerator *= rhs.denominator;
-
-    this->numerator -= (tempDenominatorLHS*tempNumeratorRHS);
-    this->egyszerusites();
-
-    return *this;
+    return Tort(this->numerator*rhs.denominator-rhs.numerator*this->denominator,
+                this->denominator*rhs.denominator);
 }
 
 //----------------------------------------------------------------------
 
-Tort Tort::operator*(const Tort& rhs)
+Tort Tort::operator*(const Tort& rhs) const
 {
-    this->denominator *= rhs.denominator;
-    this->numerator *= rhs.numerator;
-    this->egyszerusites();
-    return *this;
+    return Tort(this->numerator*rhs.numerator,
+                this->denominator*rhs.denominator);
 }
 
 //----------------------------------------------------------------------
 
-Tort Tort::operator/(const Tort& rhs)
+Tort Tort::operator/(const Tort& rhs) const
 {
-    this->denominator /= rhs.denominator;
-    this->numerator /= rhs.numerator;
-    this->egyszerusites();
-    return *this;
+    return Tort(this->numerator*rhs.denominator,
+                this->denominator*rhs.numerator);
 }
 
 //----------------------------------------------------------------------

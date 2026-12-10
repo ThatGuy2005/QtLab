@@ -14,28 +14,28 @@ std::ostream& operator<<(std::ostream& os, const Komplex& other)
 
 //----------------------------------------------------------------------
 
-Komplex Komplex::operator+(const Komplex&)
+Komplex Komplex::operator+(const Komplex& rhs) const
+{
+    return  Komplex(this->re+rhs.re,this->im+rhs.im);
+}
+
+//----------------------------------------------------------------------
+
+Komplex Komplex::operator-(const Komplex&) const
 {
 
 }
 
 //----------------------------------------------------------------------
 
-Komplex Komplex::operator-(const Komplex&)
+Komplex Komplex::operator*(const Komplex&) const
 {
 
 }
 
 //----------------------------------------------------------------------
 
-Komplex Komplex::operator*(const Komplex&)
-{
-
-}
-
-//----------------------------------------------------------------------
-
-Komplex Komplex::operator/(const Komplex&)
+Komplex Komplex::operator/(const Komplex&) const
 {
 
 }

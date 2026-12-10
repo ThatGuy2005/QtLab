@@ -22,10 +22,10 @@ public:
     bool Tortegyenlo(const Tort&);
     void print();
 
-    Tort operator+(const Tort&);
-    Tort operator-(const Tort&);
-    Tort operator*(const Tort&);
-    Tort operator/(const Tort&);
+    Tort operator+(const Tort&) const;
+    Tort operator-(const Tort&) const;
+    Tort operator*(const Tort&) const;
+    Tort operator/(const Tort&) const;
     bool operator<(const Tort&);
     bool operator>(const Tort&);
     bool operator<=(const Tort&);

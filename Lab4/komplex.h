@@ -13,10 +13,10 @@ public:
     Komplex(const Komplex& komplex) : Komplex(komplex.re, komplex.im) {};
     ~Komplex() {}
 
-    Komplex operator+(const Komplex&);
-    Komplex operator-(const Komplex&);
-    Komplex operator*(const Komplex&);
-    Komplex operator/(const Komplex&);
+    Komplex operator+(const Komplex&) const;
+    Komplex operator-(const Komplex&) const;
+    Komplex operator*(const Komplex&) const;
+    Komplex operator/(const Komplex&) const;
     bool operator<(const Komplex&);
     bool operator>(const Komplex&);
     bool operator<=(const Komplex&);
