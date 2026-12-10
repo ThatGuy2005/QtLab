@@ -19,6 +19,13 @@ public:
     ~Matrix();
 
     T** operator[](std::size_t index) { return elemek[index]; }
+
+    friend std::ostream& operator<<(std::ostream& os, const Matrix& mat);
+    friend std::istream& operator>>(std::istream& in, const Matrix& mat);
+
+    Matrix& operator++();
+    Matrix operator++(int);
+    Matrix& operator=(const Matrix&);
 };
 
 #endif // MATRIX_H
