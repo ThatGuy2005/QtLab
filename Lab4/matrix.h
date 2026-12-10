@@ -56,6 +56,20 @@ public:
     friend bool operator==(const Matrix<U>& lhs, const Matrix<U>& rhs);
     template <typename U>
     friend bool operator!=(const Matrix<U>& lhs, const Matrix<U>& rhs);
+
+    /*
+    Matrix operator+(const Matrix& rhs) const;
+    Matrix operator-(const Matrix& rhs) const;
+    Matrix operator*(const Matrix& rhs) const;
+    Matrix operator/(const Matrix& rhs) const;
+
+    bool operator<(const Matrix& rhs) const;
+    bool operator>(const Matrix& rhs) const;
+    bool operator<=(const Matrix& rhs) const;
+    bool operator>=(const Matrix& rhs) const;
+    bool operator==(const Matrix& rhs) const;
+    bool operator!=(const Matrix& rhs) const;
+    */
 };
 
 #endif // MATRIX_H
