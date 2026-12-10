@@ -1,6 +1,7 @@
 #ifndef MATRIX_H
 #define MATRIX_H
 
+#include <iostream>
 #include <cstddef>
 
 template <typename T>
@@ -16,6 +17,8 @@ public:
         sorokszama(_sorokszama), oszlopokszama(_oszlopokszama), elemek(_elemek) {};
     Matrix(const Matrix& mat);
     ~Matrix();
+
+    T** operator[](std::size_t index) { return elemek[index]; }
 };
 
 #endif // MATRIX_H
