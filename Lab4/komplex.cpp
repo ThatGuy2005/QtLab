@@ -1,4 +1,5 @@
 #include "komplex.h"
+#include <cmath>
 
 std::ostream& operator<<(std::ostream& os, const Komplex& other)
 {
@@ -101,6 +102,20 @@ Komplex& Komplex::operator=(const Komplex& rhs)
     re = rhs.re;
     im = rhs.im;
     return *this;
+}
+
+//----------------------------------------------------------------------
+
+Komplex conjugat(const Komplex& z)
+{
+    return Komplex(z.re,-z.im);
+}
+
+//----------------------------------------------------------------------
+
+float modulus(const Komplex& z)
+{
+    return std::hypot(z.re, z.im);
 }
 
 //----------------------------------------------------------------------

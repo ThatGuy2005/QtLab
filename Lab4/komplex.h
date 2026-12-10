@@ -36,6 +36,9 @@ public:
     Komplex& operator--(int) = delete;
 
     friend std::ostream& operator<<(std::ostream& os, const Komplex& other);
+
+    friend Komplex conjugat(const Komplex&);
+    friend float modulus(const Komplex&);
 };
 
 #endif // KOMPLEX_H
