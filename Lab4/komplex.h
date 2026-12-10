@@ -13,10 +13,10 @@ public:
     Komplex(const Komplex& komplex) : Komplex(komplex.re, komplex.im) {};
     ~Komplex() {}
 
-    Komplex& operator+(const Komplex&);
-    Komplex& operator-(const Komplex&);
-    Komplex& operator*(const Komplex&);
-    Komplex& operator/(const Komplex&);
+    Komplex operator+(const Komplex&);
+    Komplex operator-(const Komplex&);
+    Komplex operator*(const Komplex&);
+    Komplex operator/(const Komplex&);
     bool operator<(const Komplex&);
     bool operator>(const Komplex&);
     bool operator<=(const Komplex&);
@@ -33,7 +33,7 @@ public:
     Komplex& operator++(int);
     Komplex& operator--(int);
 
-    std::ostream& operator<<(std::ostream& os);
+    friend std::ostream& operator<<(std::ostream& os, const Komplex& other);
 };
 
 #endif // KOMPLEX_H

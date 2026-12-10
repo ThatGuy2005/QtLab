@@ -6,6 +6,8 @@ int MyFunctions::lnko(int lhs, int rhs)
     return int(lhs*rhs/lkkt(lhs,rhs));
 }
 
+//----------------------------------------------------------------------
+
 int MyFunctions::lkkt(int lhs, int rhs)
 {
     lhs = abs(lhs);
@@ -23,3 +25,5 @@ int MyFunctions::lkkt(int lhs, int rhs)
 
     return lhs;
 }
+
+//----------------------------------------------------------------------

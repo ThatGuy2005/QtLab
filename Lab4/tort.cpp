@@ -3,7 +3,11 @@
 
 Tort::Tort() : numerator(0), denominator(1) {}
 
+//----------------------------------------------------------------------
+
 Tort::Tort(int _numerator) : numerator(_numerator), denominator(1){}
+
+//----------------------------------------------------------------------
 
 Tort::Tort(int _numerator, int _denominator)
 {
@@ -14,7 +18,11 @@ Tort::Tort(int _numerator, int _denominator)
     denominator = _denominator;
 }
 
+//----------------------------------------------------------------------
+
 Tort::Tort(const Tort& other) : Tort(other.numerator, other.denominator) {}
+
+//----------------------------------------------------------------------
 
 Tort Tort::operator+(const Tort& rhs)
 {
@@ -35,6 +43,8 @@ Tort Tort::operator+(const Tort& rhs)
     return *this;
 }
 
+//----------------------------------------------------------------------
+
 Tort Tort::operator-(const Tort& rhs)
 {
     if(rhs.denominator == this->denominator)
@@ -54,6 +64,8 @@ Tort Tort::operator-(const Tort& rhs)
     return *this;
 }
 
+//----------------------------------------------------------------------
+
 Tort Tort::operator*(const Tort& rhs)
 {
     this->denominator *= rhs.denominator;
@@ -61,6 +73,8 @@ Tort Tort::operator*(const Tort& rhs)
     this->egyszerusites();
     return *this;
 }
+
+//----------------------------------------------------------------------
 
 Tort Tort::operator/(const Tort& rhs)
 {
@@ -70,10 +84,14 @@ Tort Tort::operator/(const Tort& rhs)
     return *this;
 }
 
+//----------------------------------------------------------------------
+
 int Tort::lnko(int lhs, int rhs)
 {
     return MyFunctions::lnko(lhs,rhs);
 }
+
+//----------------------------------------------------------------------
 
 Tort& Tort::egyszerusites()
 {
@@ -84,6 +102,8 @@ Tort& Tort::egyszerusites()
     return *this;
 }
 
+//----------------------------------------------------------------------
+
 Tort& Tort::forditott()
 {
     this->numerator += this->denominator;
@@ -93,37 +113,44 @@ Tort& Tort::forditott()
     return *this;
 }
 
+//----------------------------------------------------------------------
+
 int Tort::lkkt(int lhs, int rhs)
 {
     return MyFunctions::lkkt(lhs,rhs);
 }
+
+//----------------------------------------------------------------------
 
 bool Tort::Tortegyenlo(const Tort& rhs)
 {
     return ((this->numerator * rhs.denominator) == (this->denominator * rhs.numerator));
 }
 
+//----------------------------------------------------------------------
+
 void Tort::print()
 {
     std::cout << this->numerator << "/" << this->denominator;
 }
+
+//----------------------------------------------------------------------
 
 std::ostream& operator<<(std::ostream& os, const Tort& quotient)
 {
     os << quotient.numerator << "/" << quotient.denominator;
     return os;
 }
-std::ostream& Tort::operator<<(std::ostream& os)
-{
-    os << this->numerator << "/" << this->denominator;
-    return os;
-}
+
+//----------------------------------------------------------------------
 
 std::istream& operator>>(std::istream& in, const Tort& quotient)
 {
     in >> quotient.numerator >> quotient.denominator;
     return in;
 }
+
+//----------------------------------------------------------------------
 
 void Tort::toCommonDenominator(Tort& rhs)
 {
@@ -137,6 +164,8 @@ void Tort::toCommonDenominator(Tort& rhs)
     this->denominator *= rhsDenom;
 }
 
+//----------------------------------------------------------------------
+
 bool Tort::operator<(const Tort& rhs)
 {
     Tort a(*this);
@@ -145,18 +174,30 @@ bool Tort::operator<(const Tort& rhs)
     a.toCommonDenominator(b);
     return a.numerator < b.numerator;
 }
+
+//----------------------------------------------------------------------
+
 bool Tort::operator>(const Tort& rhs)
 {
     return !(*this < rhs) && *this != rhs;
 }
+
+//----------------------------------------------------------------------
+
 bool Tort::operator<=(const Tort& rhs)
 {
     return !(*this > rhs);
 }
+
+//----------------------------------------------------------------------
+
 bool Tort::operator>=(const Tort& rhs)
 {
     return !(*this < rhs);
 }
+
+//----------------------------------------------------------------------
+
 bool Tort::operator==(const Tort& rhs)
 {
     Tort a(*this);
@@ -165,10 +206,16 @@ bool Tort::operator==(const Tort& rhs)
     a.toCommonDenominator(b);
     return (a.numerator == b.numerator) && (a.denominator == b.denominator);
 }
+
+//----------------------------------------------------------------------
+
 bool Tort::operator!=(const Tort& rhs)
 {
     return !(*this == rhs);
 }
+
+//----------------------------------------------------------------------
+
 Tort& Tort::operator+=(const Tort& rhs)
 {
     this->numerator *= rhs.denominator;
@@ -177,6 +224,9 @@ Tort& Tort::operator+=(const Tort& rhs)
     this->egyszerusites();
     return *this;
 }
+
+//----------------------------------------------------------------------
+
 Tort& Tort::operator-=(const Tort& rhs)
 {
     this->numerator *= rhs.denominator;
@@ -185,6 +235,9 @@ Tort& Tort::operator-=(const Tort& rhs)
     this->egyszerusites();
     return *this;
 }
+
+//----------------------------------------------------------------------
+
 Tort& Tort::operator*=(const Tort& rhs)
 {
     this->numerator *= rhs.numerator;
@@ -192,6 +245,9 @@ Tort& Tort::operator*=(const Tort& rhs)
     this->egyszerusites();
     return *this;
 }
+
+//----------------------------------------------------------------------
+
 Tort& Tort::operator/=(const Tort& rhs)
 {
     this->numerator *= rhs.denominator;
@@ -199,6 +255,9 @@ Tort& Tort::operator/=(const Tort& rhs)
     this->egyszerusites();
     return *this;
 }
+
+//----------------------------------------------------------------------
+
 Tort& Tort::operator=(const Tort& rhs)
 {
     this->numerator = rhs.numerator;
@@ -206,18 +265,26 @@ Tort& Tort::operator=(const Tort& rhs)
     this->egyszerusites();
     return *this;
 }
+
+//----------------------------------------------------------------------
+
 Tort& Tort::operator++()
 {
     this->numerator += this->denominator;
     this->egyszerusites();
     return *this;
 }
+
+//----------------------------------------------------------------------
+
 Tort& Tort::operator--()
 {
     this->numerator -= this->denominator;
     this->egyszerusites();
     return *this;
 }
+
+//----------------------------------------------------------------------
 
 Tort Tort::operator++(int inc)
 {
@@ -227,6 +294,8 @@ Tort Tort::operator++(int inc)
     return temp;
 }
 
+//----------------------------------------------------------------------
+
 Tort Tort::operator--(int inc)
 {
     Tort temp = *this;
@@ -234,6 +303,8 @@ Tort Tort::operator--(int inc)
     this->egyszerusites();
     return temp;
 }
+
+//----------------------------------------------------------------------
 
 Tort operator+(Tort lhs,const Tort& rhs)
 {
@@ -243,6 +314,8 @@ Tort operator+(Tort lhs,const Tort& rhs)
     return lhs;
 }
 
+//----------------------------------------------------------------------
+
 Tort operator-(Tort lhs,const Tort& rhs)
 {
     Tort a(rhs);
@@ -251,6 +324,8 @@ Tort operator-(Tort lhs,const Tort& rhs)
     return lhs;
 }
 
+//----------------------------------------------------------------------
+
 Tort operator*(Tort lhs,const Tort& rhs)
 {
     lhs.numerator *= rhs.numerator;
@@ -258,12 +333,16 @@ Tort operator*(Tort lhs,const Tort& rhs)
     return lhs;
 }
 
+//----------------------------------------------------------------------
+
 Tort operator/(Tort lhs,const Tort& rhs)
 {
     lhs.denominator *= rhs.numerator;
     lhs.numerator *= rhs.denominator;
     return lhs;
 }
+
+//----------------------------------------------------------------------
 
 Tort& operator+=(Tort& lhs,const Tort& rhs)
 {
@@ -274,6 +353,8 @@ Tort& operator+=(Tort& lhs,const Tort& rhs)
     return lhs;
 }
 
+//----------------------------------------------------------------------
+
 Tort& operator-=(Tort& lhs,const Tort& rhs)
 {
     lhs.numerator *= rhs.denominator;
@@ -283,6 +364,8 @@ Tort& operator-=(Tort& lhs,const Tort& rhs)
     return lhs;
 }
 
+//----------------------------------------------------------------------
+
 Tort& operator*=(Tort& lhs, const Tort& rhs)
 {
     lhs.numerator *= rhs.numerator;
@@ -290,6 +373,8 @@ Tort& operator*=(Tort& lhs, const Tort& rhs)
     lhs.egyszerusites();
     return lhs;
 }
+
+//----------------------------------------------------------------------
 
 Tort& operator/=(Tort& lhs, const Tort& rhs)
 {
@@ -299,35 +384,49 @@ Tort& operator/=(Tort& lhs, const Tort& rhs)
     return lhs;
 }
 
+//----------------------------------------------------------------------
+
 bool operator<(const Tort& lhs, const Tort& rhs)
 {
     return (lhs.numerator*rhs.denominator) < (rhs.numerator*lhs.denominator);
 }
+
+//----------------------------------------------------------------------
 
 bool operator>(const Tort& lhs, const Tort& rhs)
 {
     return (lhs.numerator*rhs.denominator) > (rhs.numerator*lhs.denominator);
 }
 
+//----------------------------------------------------------------------
+
 bool operator<=(const Tort& lhs, const Tort& rhs)
 {
     return (lhs.numerator*rhs.denominator) <= (rhs.numerator*lhs.denominator);
 }
+
+//----------------------------------------------------------------------
 
 bool operator>=(const Tort& lhs, const Tort& rhs)
 {
     return (lhs.numerator*rhs.denominator) >= (rhs.numerator*lhs.denominator);
 }
 
+//----------------------------------------------------------------------
+
 bool operator==(const Tort& lhs, const Tort& rhs)
 {
     return (lhs.numerator*rhs.denominator) == (rhs.numerator*lhs.denominator);
 }
 
+//----------------------------------------------------------------------
+
 bool operator!=(const Tort& lhs, const Tort& rhs)
 {
     return (lhs.numerator*rhs.denominator) != (rhs.numerator*lhs.denominator);
 }
+
+//----------------------------------------------------------------------
 
 Tort& operator++(Tort& other)
 {
@@ -335,11 +434,15 @@ Tort& operator++(Tort& other)
     return other;
 }
 
+//----------------------------------------------------------------------
+
 Tort& operator--(Tort& other)
 {
     other.numerator -= other.denominator;
     return other;
 }
+
+//----------------------------------------------------------------------
 
 Tort operator++(Tort& other, int inc)
 {
@@ -348,9 +451,13 @@ Tort operator++(Tort& other, int inc)
     return temp;
 }
 
+//----------------------------------------------------------------------
+
 Tort operator--(Tort& other, int inc)
 {
     Tort temp = other;
     other.numerator -= (other.denominator*inc);
     return temp;
 }
+
+//----------------------------------------------------------------------

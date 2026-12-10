@@ -42,8 +42,6 @@ public:
     Tort operator++(int);
     Tort operator--(int);
 
-    std::ostream& operator<<(std::ostream& os);
-
     friend std::ostream& operator<<(std::ostream& os, const Tort& quotient);
     friend std::istream& operator>>(std::istream& in, const Tort& quotient);
 
