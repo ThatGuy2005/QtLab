@@ -30,10 +30,10 @@ public:
     Komplex& operator*=(const Komplex&);
     Komplex& operator/=(const Komplex&);
     Komplex& operator=(const Komplex&);
-    Komplex& operator++();
-    Komplex& operator--();
-    Komplex& operator++(int);
-    Komplex& operator--(int);
+    Komplex& operator++() = delete;
+    Komplex& operator--() = delete;
+    Komplex& operator++(int) = delete;
+    Komplex& operator--(int) = delete;
 
     friend std::ostream& operator<<(std::ostream& os, const Komplex& other);
 };
