@@ -26,6 +26,14 @@ public:
     Matrix& operator++();
     Matrix operator++(int);
     Matrix& operator=(const Matrix&);
+
+    Matrix& operator+=(const Matrix& rhs);
+    Matrix& operator-=(const Matrix& rhs);
+    Matrix& operator*=(const Matrix& rhs);
+    Matrix& operator/=(const Matrix& rhs);
+
+    Matrix& operator--();
+    Matrix operator--(int);
 };
 
 #endif // MATRIX_H
