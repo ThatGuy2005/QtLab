@@ -1,7 +1,9 @@
 #ifndef KOMPLEX_H
 #define KOMPLEX_H
 
-#include "tort.h"
+#include <iostream>
+
+using namespace std;
 
 class Komplex
 {
@@ -17,10 +19,10 @@ public:
     Komplex operator-(const Komplex&) const;
     Komplex operator*(const Komplex&) const;
     Komplex operator/(const Komplex&) const;
-    bool operator<(const Komplex&);
-    bool operator>(const Komplex&);
-    bool operator<=(const Komplex&);
-    bool operator>=(const Komplex&);
+    bool operator<(const Komplex&) = delete; // These operations are not defined for komplex numbers
+    bool operator>(const Komplex&)= delete;
+    bool operator<=(const Komplex&)= delete;
+    bool operator>=(const Komplex&)= delete;
     bool operator==(const Komplex&);
     bool operator!=(const Komplex&);
     Komplex& operator+=(const Komplex&);

@@ -43,3 +43,17 @@ Komplex Komplex::operator/(const Komplex& rhs) const
 }
 
 //----------------------------------------------------------------------
+
+bool Komplex::operator==(const Komplex& rhs)
+{
+    return ((this->re == rhs.re) && (this->im == rhs.im));
+}
+
+//----------------------------------------------------------------------
+
+bool Komplex::operator!=(const Komplex& rhs)
+{
+    return !(*this==rhs);
+}
+
+//----------------------------------------------------------------------
