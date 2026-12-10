@@ -16,44 +16,91 @@ std::ostream& operator<<(std::ostream& os, const Komplex& other)
 
 Komplex Komplex::operator+(const Komplex& rhs) const
 {
-    return Komplex(this->re+rhs.re,this->im+rhs.im);
+    return Komplex(re + rhs.re, im + rhs.im);
 }
 
 //----------------------------------------------------------------------
 
 Komplex Komplex::operator-(const Komplex& rhs) const
 {
-    return Komplex(this->re-rhs.re,this->im-rhs.im);
+    return Komplex(re - rhs.re, im - rhs.im);
 }
 
 //----------------------------------------------------------------------
 
 Komplex Komplex::operator*(const Komplex& rhs) const
 {
-    return Komplex(this->re*rhs.re-this->im*rhs.im,
-                   this->re*rhs.im+this->im*rhs.re);
+    return Komplex(re * rhs.re - im * rhs.im,
+                   re * rhs.im + im * rhs.re);
 }
 
 //----------------------------------------------------------------------
 
 Komplex Komplex::operator/(const Komplex& rhs) const
 {
-    return Komplex((this->re*rhs.re+this->im*rhs.im)/(this->re*this->re-this->im*this->im),
-                   (this->im*rhs.re-this->re*rhs.im)/(this->re*this->re-this->im*this->im));
+    return Komplex((re * rhs.re + im * rhs.im) / (re * re - im * im),
+                   (im * rhs.re - re * rhs.im) / (re * re - im * im));
 }
 
 //----------------------------------------------------------------------
 
 bool Komplex::operator==(const Komplex& rhs)
 {
-    return ((this->re == rhs.re) && (this->im == rhs.im));
+    return ((re == rhs.re) && (im == rhs.im));
 }
 
 //----------------------------------------------------------------------
 
 bool Komplex::operator!=(const Komplex& rhs)
 {
-    return !(*this==rhs);
+    return !(*this == rhs);
+}
+
+//----------------------------------------------------------------------
+
+Komplex& Komplex::operator+=(const Komplex& rhs)
+{
+    re += rhs.re;
+    im += rhs.im;
+    return *this;
+}
+
+//----------------------------------------------------------------------
+
+Komplex& Komplex::operator-=(const Komplex& rhs)
+{
+    re -= rhs.re;
+    im -= rhs.im;
+    return *this;
+}
+
+//----------------------------------------------------------------------
+
+Komplex& Komplex::operator*=(const Komplex& rhs)
+{
+    float old_re = re;
+    re = re*rhs.re - im*rhs.im;
+    im = old_re * rhs.im + im * rhs.re;
+    return *this;
+}
+
+//----------------------------------------------------------------------
+
+Komplex& Komplex::operator/=(const Komplex& rhs)
+{
+    float old_re = re;
+    re = (re * rhs.re + im * rhs.im) / (re * re - im * im);
+    im = (im * rhs.re - old_re * rhs.im) / (old_re * old_re - im * im);
+    return *this;
+}
+
+//----------------------------------------------------------------------
+
+Komplex& Komplex::operator=(const Komplex& rhs)
+{
+    re = rhs.re;
+    im = rhs.im;
+    return *this;
 }
 
 //----------------------------------------------------------------------
