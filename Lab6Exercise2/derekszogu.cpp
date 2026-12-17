@@ -1,0 +1,2 @@
+#include "derekszogu.h"
+

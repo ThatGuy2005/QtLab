@@ -1,0 +1,2 @@
+#include "derekszoguegyenloszaru.h"
+
