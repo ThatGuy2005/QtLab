@@ -1,6 +1,7 @@
 #ifndef STATICSTACK_H
 #define STATICSTACK_H
 
+#include <iostream>
 #include "abstractstack.h"
 
 class StaticStack : public AbstractStack
@@ -40,6 +41,15 @@ public:
         }
         return *this;
     }
+
+    friend std::ostream& operator<<(std::ostream& os, const StaticStack& stack);
+    friend std::istream& operator>>(std::istream& in, const StaticStack& stack);
+
+    void push(int) override;
+    int pop() override;
+    int peek() const override;
+    bool isEmpty() const override;
+    void print() const override;
 };
 
 #endif // STATICSTACK_H
