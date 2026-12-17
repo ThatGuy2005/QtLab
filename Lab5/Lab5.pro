@@ -6,8 +6,10 @@ CONFIG -= qt
 SOURCES += \
         alkalmazott.cpp \
         main.cpp \
-        manager.cpp
+        manager.cpp \
+        pont2d.cpp
 
 HEADERS += \
     alkalmazott.h \
-    manager.h
+    manager.h \
+    pont2d.h
