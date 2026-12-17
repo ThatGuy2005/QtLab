@@ -1,6 +1,7 @@
 #ifndef LISTSTACK_H
 #define LISTSTACK_H
 
+#include <iostream>
 #include "abstractstack.h"
 
 class ListStack : public AbstractStack{
@@ -19,9 +20,26 @@ class ListStack : public AbstractStack{
     ListStack& operator=(const ListStack& s); // copy-and-swap
     ~ListStack() { while (!isEmpty()) pop(); }
     void push(int x) override { top = new Node(x, top); }
-    int pop() override;
+    int pop() override
+    {
+        int val = peek();
+        Node* temp = top;
+        top = top->succ;
+        delete temp;
+        return val;
+    }
     int peek() const override { return top->info; }
     bool isEmpty() const override { return top == nullptr; }
-    void print() const override;
+    void print() const override
+    {
+        Node* temp = top;
+        while(temp != nullptr)
+        {
+            std::cout << temp->info << " ";
+            temp = temp->succ;
+        }
+        std::cout << '\n';
+    };
+    void swap(ListStack& other) noexcept;
 };
 #endif // LISTSTACK_H
