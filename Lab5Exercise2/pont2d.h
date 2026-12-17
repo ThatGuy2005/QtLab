@@ -1,6 +1,8 @@
 #ifndef PONT2D_H
 #define PONT2D_H
 
+#include <iostream>
+
 class Pont2D
 {
 protected:
@@ -29,7 +31,18 @@ public:
     Pont2D operator/(const Pont2D&);
     Pont2D operator*(const Pont2D&);
 
-    Pont2D& operator -=(const Pont2D);
+    Pont2D& operator -=(const Pont2D&);
+    Pont2D& operator +=(const Pont2D&);
+    Pont2D& operator *=(const Pont2D&);
+    Pont2D& operator /=(const Pont2D&);
+
+    Pont2D& operator++();
+    Pont2D operator++(int);
+    Pont2D& operator--();
+    Pont2D operator--(int);
+
+    friend std::ostream& operator<< (std::ostream& os, const Pont2D&);
+    friend std::istream& operator>> (std::istream& in, Pont2D&);
 };
 
 #endif // PONT2D_H
