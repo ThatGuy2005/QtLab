@@ -1,3 +1,28 @@
 #include "pont2d.h"
+#include <cmath>
 
-Pont2D::Pont2D() {}
+// Manhatten norm
+bool Pont2D::operator<(const Pont2D& other)
+{
+    return (std::abs(x) + std::abs(y))<(std::abs(other.x) + std::abs(other.y));
+}
+
+bool Pont2D::operator<=(const Pont2D& other)
+{
+    return !(*this > other);
+}
+
+bool Pont2D::operator>(const Pont2D& other)
+{
+    return (std::abs(x) + std::abs(y))>(std::abs(other.x) + std::abs(other.y));
+}
+
+bool Pont2D::operator>=(const Pont2D& other)
+{
+    return !(*this < other);
+}
+
+bool Pont2D::operator==(const Pont2D& other)
+{
+    return (std::abs(x) + std::abs(y))==(std::abs(other.x) + std::abs(other.y));
+}
