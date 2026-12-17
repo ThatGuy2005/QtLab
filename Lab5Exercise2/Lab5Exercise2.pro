@@ -5,7 +5,9 @@ CONFIG -= qt
 
 SOURCES += \
         main.cpp \
-        pont2d.cpp
+        pont2d.cpp \
+        pont3d.cpp
 
 HEADERS += \
-    pont2d.h
+    pont2d.h \
+    pont3d.h

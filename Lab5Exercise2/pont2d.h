@@ -43,6 +43,8 @@ public:
 
     friend std::ostream& operator<< (std::ostream& os, const Pont2D&);
     friend std::istream& operator>> (std::istream& in, Pont2D&);
+
+    double tavolsag(const Pont2D& other);
 };
 
 #endif // PONT2D_H

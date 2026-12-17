@@ -121,3 +121,5 @@ std::istream& operator>> (std::istream& in, Pont2D& other)
     in >> other.x >> other.y;
     return in;
 }
+
+double Pont2D::tavolsag(const Pont2D& other) { return std::sqrt(x*other.x+y*other.y);}
