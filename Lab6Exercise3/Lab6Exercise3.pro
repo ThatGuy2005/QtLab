@@ -5,7 +5,9 @@ CONFIG -= qt
 
 SOURCES += \
         allat.cpp \
+        emlos.cpp \
         main.cpp
 
 HEADERS += \
-    allat.h
+    allat.h \
+    emlos.h
