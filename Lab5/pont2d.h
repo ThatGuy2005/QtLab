@@ -22,6 +22,14 @@ public:
     bool operator>(const Pont2D&);
     bool operator>=(const Pont2D&);
     bool operator==(const Pont2D&);
+    bool operator!=(const Pont2D&);
+
+    Pont2D operator+(const Pont2D&);
+    Pont2D operator-(const Pont2D&);
+    Pont2D operator/(const Pont2D&);
+    Pont2D operator*(const Pont2D&);
+
+    Pont2D& operator -=(const Pont2D);
 };
 
 #endif // PONT2D_H
