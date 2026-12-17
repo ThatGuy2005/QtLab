@@ -4,8 +4,10 @@ CONFIG -= app_bundle
 CONFIG -= qt
 
 SOURCES += \
+        diak.cpp \
         main.cpp \
         szemely.cpp
 
 HEADERS += \
+    diak.h \
     szemely.h
