@@ -12,8 +12,8 @@ public:
     Alkalmazott(const Alkalmazott&);
     ~Alkalmazott();
     Alkalmazott& operator=(const Alkalmazott&);
-    double getFizetes();
-    int getOraszam();
+    double getFizetes() const {return oraber*oraszam;}
+    int getOraszam() const {return oraszam;};
     friend std::ostream& operator<<(std::ostream& os, const Alkalmazott& emp);
     friend std::istream& operator>>(std::istream& in, Alkalmazott& emp);
 };
