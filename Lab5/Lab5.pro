@@ -5,7 +5,9 @@ CONFIG -= qt
 
 SOURCES += \
         alkalmazott.cpp \
-        main.cpp
+        main.cpp \
+        manager.cpp
 
 HEADERS += \
-    alkalmazott.h
+    alkalmazott.h \
+    manager.h

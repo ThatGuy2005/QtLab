@@ -15,7 +15,7 @@ Alkalmazott& Alkalmazott::operator=(const Alkalmazott& emp)
 
 std::ostream& operator<<(std::ostream& os, const Alkalmazott& emp)
 {
-    os << "Oraszam: " <<emp.oraszam << " Oraber: " << emp.oraszam;
+    os << "Oraszam: " <<emp.oraszam << " Oraber: " << emp.oraber;
     return os;
 }
 
