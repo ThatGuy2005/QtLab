@@ -8,9 +8,11 @@ class Szemely
 protected:
     std::string CNP;
     std::string nev;
+    Szemely(const std::string& cnp, const std::string& nev)
+        : CNP(cnp), nev(nev) {}
 public:
     virtual std::string reszletek() = 0;
-    virtual ~Szemely();
+    virtual ~Szemely() = default;
 };
 
 #endif // SZEMELY_H

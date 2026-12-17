@@ -6,8 +6,10 @@ CONFIG -= qt
 SOURCES += \
         diak.cpp \
         main.cpp \
-        szemely.cpp
+        szemely.cpp \
+        tanar.cpp
 
 HEADERS += \
     diak.h \
-    szemely.h
+    szemely.h \
+    tanar.h

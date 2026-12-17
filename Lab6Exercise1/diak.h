@@ -10,8 +10,11 @@ private:
     std::string email;
     int jegy;
 public:
-    Diak();
+    Diak(std::string _CNP, std::string _nev,
+         std::string _email, int _jegy) : Szemely(_CNP, _nev), email(_email), jegy(_jegy) {}
+
     int getJegy() const {return jegy;}
+
     std::string reszletek() override
     {
         std::string temp = std::string(nev + " diaknak a jegye ");
