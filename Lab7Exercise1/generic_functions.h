@@ -3,7 +3,7 @@
 
 #include <utility>
 
-template <typename T>
+template <class T>
 T maximum(const T* v, int n)
 {
     if(v == nullptr)
@@ -20,7 +20,7 @@ T maximum(const T* v, int n)
     return max;
 }
 
-template <typename T>
+template <class T>
 int maximumIndex(const T* v, int n)
 {
     if(v == nullptr)
@@ -40,7 +40,7 @@ int maximumIndex(const T* v, int n)
     return index;
 }
 
-template <typename T>
+template <class T>
 T minimum(const T* v, int n)
 {
     if(v == nullptr)
@@ -57,7 +57,27 @@ T minimum(const T* v, int n)
     return min;
 }
 
-template <typename T>
+template <class T>
+int minimumIndex(const T* v, int n)
+{
+    if(v == nullptr)
+        throw "Empty vector";
+
+    T min = v[0];
+    int index = 0;
+    for(int i = 1; i < n; ++i)
+    {
+        if(v[i] < min)
+        {
+            min = v[i];
+            index = i;
+        }
+    }
+
+    return index;
+}
+
+template <class T>
          int szekvKereses(const T* v, int n, const T& x)
 {
     if(v == nullptr)
@@ -72,7 +92,7 @@ template <typename T>
     return -1;
 }
 
-template <typename T>
+template <class T>
             int binarisKereses(const T* v, int n, const T& x)
 {
     if(v == nullptr)
@@ -103,12 +123,21 @@ template <typename T>
     return -1;
 }
 
-template <typename T>
+template <class T>
 void buborekRendezes(T* v, int n)
 {
     for(int i = n-1; i > 0; --i)
     {
         std::swap(v[maximumIndex(v,i+1)],v[i]);
+    }
+}
+
+template <>
+void buborekRendezes<char>(char* v, int n)
+{
+    for(int i = n-1; i > 0; --i)
+    {
+        std::swap(v[minimumIndex(v,i+1)],v[i]);
     }
 }
 
