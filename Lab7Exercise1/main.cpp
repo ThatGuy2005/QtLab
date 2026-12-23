@@ -1,28 +1,16 @@
 #include <iostream>
+#include "generic_functions.h"
 
 using namespace std;
-
-template <typename T>
-T maximum(const T* v, int n)
-{
-    if(v == nullptr)
-        throw "Empty vector";
-
-    T max = v[0];
-
-    for(int i = 1; i < n; ++i)
-    {
-        if(v[i] > max)
-            max = v[i];
-    }
-
-    return max;
-}
 
 int main()
 {
     double arr[10] = {0.0};
-    arr[1] = 9.0;
-    cout << maximum(arr,sizeof(arr)) << endl;
+    for(int i = 0; i < 10; i++)
+    {
+        arr[i] = i;
+    }
+    double element = 10;
+    cout << binarisKereses(arr,sizeof(arr)/sizeof(double), element) << endl;
     return 0;
 }
