@@ -1,7 +1,7 @@
 #ifndef GENERIC_FUNCTIONS_H
 #define GENERIC_FUNCTIONS_H
 
-#include <iostream>
+#include <utility>
 
 template <typename T>
 T maximum(const T* v, int n)
@@ -18,6 +18,26 @@ T maximum(const T* v, int n)
     }
 
     return max;
+}
+
+template <typename T>
+int maximumIndex(const T* v, int n)
+{
+    if(v == nullptr)
+        throw "Empty vector";
+
+    T max = v[0];
+    int index = 0;
+    for(int i = 1; i < n; ++i)
+    {
+        if(v[i] > max)
+        {
+            max = v[i];
+            index = i;
+        }
+    }
+
+    return index;
 }
 
 template <typename T>
@@ -81,6 +101,15 @@ template <typename T>
     }
 
     return -1;
+}
+
+template <typename T>
+void buborekRendezes(T* v, int n)
+{
+    for(int i = n-1; i > 0; --i)
+    {
+        std::swap(v[maximumIndex(v,i+1)],v[i]);
+    }
 }
 
 #endif // GENERIC_FUNCTIONS_H
